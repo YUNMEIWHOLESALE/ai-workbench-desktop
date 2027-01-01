@@ -1,0 +1,4 @@
+target/
+# each computer chooses how many processors a build may take
+.cargo/
+*.log

@@ -1,0 +1,7 @@
+{
+  "name": "studio",
+  "label": "Mac mini",
+  "shared_projects": ["my-app", "notes"],
+  "hidden_words": ["acme corp"],
+  "hidden_exact_words": ["ACME"]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="left">
+  <header>
+    <div class="top"><input id="q" type="search" placeholder="找對話、專案或電腦" autocomplete="off" spellcheck="false"><button id="new" title="開一個新對話">＋ 新對話</button></div>
+    <div class="bar" id="group" role="tablist" aria-label="分群方式">
+      <span class="lab">分群</span>
+      <button data-g="project" class="seg on">按專案</button><button data-g="machine" class="seg">按電腦</button>
+      <span class="grow"></span>
+      <button id="fold" class="mini" title="全部收合">全收</button><button id="unfold" class="mini" title="全部展開">全展開</button>
+    </div>
+    <div class="bar chips" id="tools" aria-label="只看哪一家">
+      <button data-tool="" class="on">全部</button>
+      <button data-tool="claude"><i class="ic claude">C</i>Claude <b></b></button>
+      <button data-tool="codex"><i class="ic codex">X</i>Codex <b></b></button>
+      <button data-tool="agy"><i class="ic agy">G</i>Gemini <b></b></button>
+    </div>
+    <div class="bar chips" id="filters" aria-label="只看哪種狀態">
+      <button data-f="all" class="on">全部 <b></b></button>
+      <button data-f="busy"><i class="dot busy"></i>進行中 <b></b></button>
+      <button data-f="open"><i class="dot open"></i>等你 <b></b></button>
+      <button data-f="closed">已關 <b></b></button>
+    </div>
+  </header>
+  <nav id="list" aria-label="對話"><div class="empty">讀取中</div></nav>
+  <footer id="foot"></footer>
+</aside>
+<div id="lsplit" class="vbar" title="拖拉調整左欄寬度，雙擊還原"></div>
+<main id="mid">
+  <div id="midbar">
+    <span class="lab">版面</span>
+    <button data-lay="one" class="seg on" title="一個對話">單一</button><button data-lay="cols" class="seg" title="兩個對話左右並排">左右</button><button data-lay="rows" class="seg" title="兩個對話上下排">上下</button><button data-lay="grid" class="seg" title="四個對話">四格</button>
+    <span class="lab" style="margin-left:12px">把左邊的對話拖進任一格；拖格子的標題可以互換</span>
+    <span class="grow"></span>
+    <select id="lang" class="mini" aria-label="Language"></select>
+    <button id="showright" class="mini" hidden>顯示右欄</button>
+  </div>
+  <div id="panes"></div>
+</main>
+<div id="rsplit" class="vbar" title="拖拉調整右欄寬度，雙擊還原"></div>
+<aside id="right">
+  <header id="tabs" role="tablist">
+    <button data-t="docs" class="on">文件與網頁</button>
+    <button data-t="files">改動的檔案</button>
+    <button data-t="cmds">跑過的指令</button>
+    <button data-t="info">資訊</button>
+    <span class="grow"></span>
+    <button id="hideright" class="mini" title="把右欄收起來">隱藏</button>
+  </header>
+  <section id="panel"><div class="empty">選一個對話後，這裡顯示它做出來的網頁、文件和圖片，還有它改的檔案與跑的指令。</div></section>
+</aside>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The workbench helper: stays running in the owner's own session and does the replies that are asked for from another computer.
+     Install:  cp this file to ~/Library/LaunchAgents/ and  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/net.urhand.aiworkbench.plist
+     Remove:   launchctl bootout gui/$(id -u)/net.urhand.aiworkbench ; rm ~/Library/LaunchAgents/net.urhand.aiworkbench.plist -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>net.urhand.aiworkbench</string>
+  <key>ProgramArguments</key><array><string>/bin/sh</string><string>-c</string><string>exec "$HOME/.ai-workbench/node" serve</string></array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Background</string>
+</dict></plist>
